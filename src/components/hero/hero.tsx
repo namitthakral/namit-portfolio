@@ -148,6 +148,14 @@ export const Hero = () => {
           <a href="#about">About</a>
           <a href="#projects">My Fleet</a>
           <a href="#contact">Contact</a>
+          <a
+            href="/Resume_2026.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="resume-btn"
+          >
+            Resume
+          </a>
         </div>
 
         <div className="social-links">
