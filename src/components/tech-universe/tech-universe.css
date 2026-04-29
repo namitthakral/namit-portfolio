@@ -1,0 +1,484 @@
+/* Tech Universe Component Styles */
+
+.tech-stack {
+  padding: 6rem 0;
+  text-align: center;
+  position: relative;
+  overflow: visible;
+  z-index: 1000;
+  isolation: isolate;
+}
+
+.tech-stack h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #fff;
+}
+
+.tech-intro {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  margin-bottom: 4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.orbit-hint {
+  color: #60a5fa;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Universe Container */
+.tech-universe {
+  position: relative;
+  width: 700px;
+  height: 700px;
+  max-width: 90vw;
+  max-height: 90vw;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Central Sun */
+.central-sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.sun-core {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  background: radial-gradient(circle at 30% 30%, #fbbf24, #f59e0b, #d97706);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  box-shadow:
+    0 0 30px rgba(251, 191, 36, 0.8),
+    0 0 60px rgba(251, 191, 36, 0.6),
+    0 0 100px rgba(251, 191, 36, 0.4),
+    0 0 140px rgba(251, 191, 36, 0.2);
+  animation: sunRotate 20s linear infinite;
+}
+
+.engineer-title {
+  color: #1a1a2e;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-align: center;
+  line-height: 1.1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.sun-glow {
+  pointer-events: none;
+}
+
+/* Orbit Paths */
+.orbit-path {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(96, 165, 250, 0.2);
+  pointer-events: none;
+}
+
+.inner-orbit-path {
+  width: 240px;
+  height: 240px;
+}
+
+.middle-orbit-path {
+  width: 360px;
+  height: 360px;
+}
+
+.outer-orbit-path {
+  width: 480px;
+  height: 480px;
+}
+
+.asteroid-orbit-path {
+  width: 600px;
+  height: 600px;
+  border-style: dotted;
+  opacity: 0.5;
+}
+
+/* Planets */
+.planet {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  overflow: visible;
+}
+
+/* Orbit containers */
+.orbit-container {
+  pointer-events: none;
+}
+
+.orbit-container .planet {
+  pointer-events: all;
+}
+
+/* Orbit animations for different categories */
+.orbit-container.daily-tech {
+  animation: orbitRotate 20s linear infinite;
+}
+
+.orbit-container.weekly-tech {
+  animation: orbitRotate 30s linear infinite;
+}
+
+.orbit-container.occasional-tech {
+  animation: orbitRotate 45s linear infinite;
+}
+
+.orbit-container.supporting-tech {
+  animation: orbitRotate 60s linear infinite;
+}
+
+.planet-content {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.planet-icon {
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  transition: filter 0.3s ease;
+}
+
+/* Planet Tooltips - Now hidden, using portal tooltips */
+.planet-tooltip {
+  display: none;
+}
+
+.planet-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.95);
+  z-index: 1000000 !important;
+}
+
+.tooltip-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tooltip-category {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+/* Planet Hover Effects */
+.planet:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.planet:hover .planet-content {
+  transform: scale(1.2);
+}
+
+.planet:hover .planet-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+  z-index: 1000001 !important;
+}
+
+/* Category-specific hover effects */
+.daily-tech:hover {
+  background: radial-gradient(
+    circle,
+    rgba(52, 211, 153, 0.2) 0%,
+    transparent 70%
+  );
+}
+
+.daily-tech:hover .planet-icon {
+  filter: drop-shadow(0 4px 15px rgba(52, 211, 153, 0.8));
+}
+
+.weekly-tech:hover {
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.2) 0%,
+    transparent 70%
+  );
+}
+
+.weekly-tech:hover .planet-icon {
+  filter: drop-shadow(0 4px 15px rgba(96, 165, 250, 0.8));
+}
+
+.occasional-tech:hover {
+  background: radial-gradient(
+    circle,
+    rgba(167, 139, 250, 0.2) 0%,
+    transparent 70%
+  );
+}
+
+.occasional-tech:hover .planet-icon {
+  filter: drop-shadow(0 4px 15px rgba(167, 139, 250, 0.8));
+}
+
+.supporting-tech:hover {
+  background: radial-gradient(
+    circle,
+    rgba(156, 163, 175, 0.2) 0%,
+    transparent 70%
+  );
+}
+
+.supporting-tech:hover .planet-icon {
+  filter: drop-shadow(0 4px 15px rgba(156, 163, 175, 0.8));
+}
+
+/* Universe Legend */
+.universe-legend {
+  position: absolute;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2rem;
+  font-size: 0.8rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #94a3b8;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-dot.daily {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+}
+
+.legend-dot.weekly {
+  background: #60a5fa;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.4);
+}
+
+.legend-dot.occasional {
+  background: #a78bfa;
+  box-shadow: 0 0 8px rgba(167, 139, 250, 0.4);
+}
+
+.legend-dot.supporting {
+  background: #9ca3af;
+  box-shadow: 0 0 8px rgba(156, 163, 175, 0.4);
+}
+
+/* Animations */
+@keyframes sunRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sunGlow {
+  0% {
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.6);
+    opacity: 0.8;
+  }
+  100% {
+    box-shadow: 0 0 60px rgba(251, 191, 36, 0.8);
+    opacity: 1;
+  }
+}
+
+@keyframes orbitRotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .tech-universe {
+    width: 500px;
+    height: 500px;
+  }
+
+  .sun-core {
+    width: 100px;
+    height: 100px;
+  }
+
+  .engineer-title {
+    font-size: 0.7rem;
+  }
+
+  .inner-orbit-path {
+    width: 180px;
+    height: 180px;
+  }
+
+  .middle-orbit-path {
+    width: 260px;
+    height: 260px;
+  }
+
+  .outer-orbit-path {
+    width: 340px;
+    height: 340px;
+  }
+
+  .asteroid-orbit-path {
+    width: 420px;
+    height: 420px;
+  }
+
+  .planet {
+    width: 50px;
+    height: 50px;
+  }
+
+  .planet-content {
+    width: 32px;
+    height: 32px;
+  }
+
+  .planet-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .planet:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  .universe-legend {
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-universe {
+    width: 400px;
+    height: 400px;
+  }
+
+  .sun-core {
+    width: 80px;
+    height: 80px;
+  }
+
+  .engineer-title {
+    font-size: 0.6rem;
+  }
+
+  .inner-orbit-path {
+    width: 140px;
+    height: 140px;
+  }
+
+  .middle-orbit-path {
+    width: 200px;
+    height: 200px;
+  }
+
+  .outer-orbit-path {
+    width: 260px;
+    height: 260px;
+  }
+
+  .asteroid-orbit-path {
+    width: 320px;
+    height: 320px;
+  }
+
+  .planet {
+    width: 40px;
+    height: 40px;
+  }
+
+  .planet-content {
+    width: 28px;
+    height: 28px;
+  }
+
+  .planet-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .planet:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  .planet-tooltip {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .tooltip-name {
+    font-size: 0.8rem;
+  }
+}
+
+/* Ensure tooltips create their own stacking context */
+.planet {
+  isolation: isolate;
+}
+
+.planet-tooltip {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+}
+
+.planet:hover .planet-tooltip {
+  z-index: 2147483647 !important;
+}
